@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Omkulu — Modern Farming for a Sustainable Future</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leaf:   { DEFAULT: '#2D6A4F', light: '#52B788', dark: '#1B4332', muted: '#74C69D' },
+            earth:  { DEFAULT: '#A07850', light: '#C8A97A', dark: '#6B4F30' },
+            cream:  { DEFAULT: '#F8F4EC', warm: '#EDE8DC' },
+            bark:   '#2C2416',
+            mist:   '#E8F5EE',
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body:    ['DM Sans', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #F8F4EC; color: #2C2416; }
+    h1, h2, h3, h4, .font-display { font-family: 'Syne', sans-serif; }
+
+    /* Nav */
+    #navbar { transition: background 0.35s, box-shadow 0.35s; }
+    #navbar.scrolled { background: rgba(27,67,50,0.97) !important; box-shadow: 0 4px 32px rgba(0,0,0,0.18); }
+
+    /* Fade-in on scroll */
+    .reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* Hero parallax overlay */
+    .hero-overlay { background: linear-gradient(135deg, rgba(27,67,50,0.82) 0%, rgba(44,36,22,0.55) 100%); }
+
+    /* Card hover lift */
+    .card-lift { transition: transform 0.3s cubic-bezier(.22,.68,0,1.2), box-shadow 0.3s ease; }
+    .card-lift:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(45,106,79,0.18); }
+
+    /* Service icon pulse */
+    .icon-wrap { transition: background 0.3s, transform 0.3s; }
+    .card-lift:hover .icon-wrap { background: #2D6A4F; transform: scale(1.12); }
+    .card-lift:hover .icon-wrap svg { stroke: #fff; }
+
+    /* Stat counter shimmer */
+    .stat-card { background: linear-gradient(135deg, #2D6A4F 0%, #1B4332 100%); }
+
+    /* Section accent line */
+    .section-tag::before { content: ''; display: inline-block; width: 28px; height: 3px; background: #52B788; border-radius: 2px; margin-right: 10px; vertical-align: middle; }
+
+    /* Form focus ring */
+    .field:focus { outline: none; border-color: #52B788; box-shadow: 0 0 0 3px rgba(82,183,136,0.2); }
+
+    /* Mobile menu */
+    #mobile-menu { transition: max-height 0.4s ease, opacity 0.3s ease; max-height: 0; opacity: 0; overflow: hidden; }
+    #mobile-menu.open { max-height: 420px; opacity: 1; }
+
+    /* Testimonial gradient border */
+    .testi-card { border: 1.5px solid transparent; background-clip: padding-box; position: relative; }
+    .testi-card::before { content: ''; position: absolute; inset: -1.5px; border-radius: inherit; background: linear-gradient(135deg, #52B788 0%, #A07850 100%); z-index: -1; border-radius: 1.25rem; }
+
+    /* Sustainability badge */
+    .eco-badge { background: linear-gradient(90deg, #74C69D22 0%, #52B78808 100%); border: 1px solid #74C69D55; }
+  </style>
+</head>
+<body class="antialiased">
+
+<!-- ============================================================ -->
+<!-- NAVBAR -->
+<!-- ============================================================ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-transparent" aria-label="Main navigation">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-20">
+
+    <!-- Logo -->
+<a href="#home" class="flex items-center gap-2.5 group">
+<div class="">
+    <img src="images/logo.png" alt="Omkulu Logo" class="w-32 h-24 object-contain">
+  </div>    </a>
+
+    <!-- Desktop Links -->
+    <ul class="hidden lg:flex items-center gap-8 text-sm font-medium text-white/80">
+      <li><a href="#home"         class="hover:text-leaf-light transition-colors">Home</a></li>
+      <li><a href="#about"        class="hover:text-leaf-light transition-colors">About</a></li>
+      <li><a href="#services"     class="hover:text-leaf-light transition-colors">Services</a></li>
+      <li><a href="#products"     class="hover:text-leaf-light transition-colors">Products</a></li>
+      <li><a href="#sustainability" class="hover:text-leaf-light transition-colors">Sustainability</a></li>
+      <li><a href="#blog"         class="hover:text-leaf-light transition-colors">Insights</a></li>
+      <li><a href="#contact"      class="hover:text-leaf-light transition-colors">Contact</a></li>
+    </ul>
+
+    <!-- CTA -->
+    <a href="#contact" class="hidden lg:inline-flex items-center gap-2 bg-leaf-light text-leaf-dark font-display font-600 text-sm px-5 py-2.5 rounded-full hover:bg-white hover:text-leaf transition-all duration-200 shadow-lg shadow-leaf/20">
+      Get Started
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+
+    <!-- Hamburger -->
+    <button id="hamburger" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/10 transition" aria-label="Toggle menu">
+      <svg id="ham-open"   width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      <svg id="ham-close"  width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="lg:hidden bg-leaf-dark/97 backdrop-blur-sm">
+    <ul class="flex flex-col px-6 py-4 gap-4 text-white/90 font-medium text-sm">
+      <li><a href="#home"           class="block py-1 hover:text-leaf-light" onclick="closeMenu()">Home</a></li>
+      <li><a href="#about"          class="block py-1 hover:text-leaf-light" onclick="closeMenu()">About</a></li>
+      <li><a href="#services"       class="block py-1 hover:text-leaf-light" onclick="closeMenu()">Services</a></li>
+      <li><a href="#products"       class="block py-1 hover:text-leaf-light" onclick="closeMenu()">Products</a></li>
+      <li><a href="#sustainability" class="block py-1 hover:text-leaf-light" onclick="closeMenu()">Sustainability</a></li>
+      <li><a href="#blog"           class="block py-1 hover:text-leaf-light" onclick="closeMenu()">Insights</a></li>
+      <li><a href="#contact"        class="block py-1 hover:text-leaf-light" onclick="closeMenu()">Contact</a></li>
+      <li><a href="#contact" class="inline-block mt-2 bg-leaf-light text-leaf-dark font-display font-600 px-5 py-2.5 rounded-full text-sm" onclick="closeMenu()">Get Started</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- HERO SECTION -->
+<!-- ============================================================ -->
+<section id="home" class="relative min-h-screen flex items-center">
+  <div class="absolute inset-0 bg-cover bg-center" style="background-image:url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1800&q=80')"></div>
+  <div class="hero-overlay absolute inset-0"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-40 lg:py-52">
+    <div class="max-w-3xl">
+      <span class="inline-flex items-center gap-2 bg-leaf-light/20 border border-leaf-light/40 text-leaf-light text-xs font-display font-600 uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
+        <span class="w-1.5 h-1.5 rounded-full bg-leaf-light"></span>
+        Traditional Husbandry
+      </span>
+
+      <h1 class="font-display font-800 text-5xl md:text-6xl lg:text-7xl text-white leading-[1.05] mb-6">
+        Raising Livestock with<br/>
+        <span class="text-leaf-light">Integrity</span> & Care
+      </h1>
+
+      <p class="text-white/70 text-lg md:text-xl font-300 leading-relaxed max-w-xl mb-10">
+        We honor the traditions of the land through holistic grazing and ethical animal welfare—producing superior livestock that supports our soil and our community.
+      </p>
+
+      <div class="flex flex-wrap gap-4">
+        <a href="#services" class="inline-flex items-center gap-2 bg-leaf-light text-leaf-dark font-display font-700 px-7 py-4 rounded-full hover:bg-white transition-all duration-200 text-sm shadow-xl shadow-leaf/30">
+          Our Farming Methods
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#products" class="inline-flex items-center gap-2 border border-white/40 text-white font-display font-600 px-7 py-4 rounded-full hover:bg-white/10 transition-all duration-200 text-sm backdrop-blur-sm">
+          View Livestock
+        </a>
+      </div>
+    </div>
+
+    <div class="absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white/40 text-xs animate-bounce">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="relative reveal">
+        <div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl shadow-leaf/15">
+          <img src="https://images.unsplash.com/photo-1586771107445-d3ca888129ff?w=900&q=80" alt="About Omkulu Livestock" class="w-full h-full object-cover"/>
+        </div>
+        <div class="absolute -bottom-6 -right-6 bg-leaf text-white rounded-2xl px-6 py-4 shadow-xl font-display font-700 text-sm">
+          <span class="text-3xl font-800 block text-leaf-muted">100%</span>
+          Grass-Fed & Raised
+        </div>
+        <div class="absolute -top-4 -left-4 w-24 h-24 rounded-full bg-mist border-4 border-leaf-muted/20 -z-10"></div>
+      </div>
+
+      <div class="reveal">
+        <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">Our Heritage</span>
+        <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 mb-6 leading-tight">
+          Raising Livestock the<br/><span class="text-leaf">Natural Way</span>
+        </h2>
+        <p class="text-bark/60 text-base leading-relaxed mb-5">
+          Omkulu is a traditional livestock enterprise dedicated to the time-honored principles of animal husbandry. We believe that the best quality comes from patience, open pastures, and a deep respect for the land and the animals we tend.
+        </p>
+        <p class="text-bark/60 text-base leading-relaxed mb-10">
+          Founded in 2018, we have remained committed to traditional grazing methods across Africa—combining generations of farming wisdom with sustainable land management to provide healthy, ethically raised livestock for our local communities.
+        </p>
+        <a href="#services" class="inline-flex items-center gap-2 bg-leaf text-white font-display font-600 px-7 py-3.5 rounded-full hover:bg-leaf-dark transition-all duration-200 text-sm shadow-lg shadow-leaf/20">
+          Explore Our Farm
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="py-28 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">Our Expertise</span>
+      <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 mb-5 leading-tight">Traditional Farming Services</h2>
+      <p class="text-bark/55 text-base leading-relaxed">From holistic pasture management to ethical breeding—we provide grounded, hands-on livestock solutions for the modern world.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+      <div class="card-lift bg-white rounded-2xl p-7 border border-leaf/10">
+        <div class="icon-wrap w-12 h-12 rounded-xl bg-mist flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-lg mb-2">Pasture Grazing</h3>
+        <p class="text-bark/55 text-sm leading-relaxed">Rotational grazing systems that restore soil health and provide our animals with the most nutrient-dense forage available.</p>
+      </div>
+
+      <div class="card-lift bg-white rounded-2xl p-7 border border-leaf/10">
+        <div class="icon-wrap w-12 h-12 rounded-xl bg-mist flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h4v4H7zM13 8h4v4h-4z"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-lg mb-2">Heritage Breeding</h3>
+        <p class="text-bark/55 text-sm leading-relaxed">Focusing on hardy, local breeds that are naturally resilient to the climate, ensuring long-term health and vitality without artificial intervention.</p>
+      </div>
+
+      <div class="card-lift bg-white rounded-2xl p-7 border border-leaf/10">
+        <div class="icon-wrap w-12 h-12 rounded-xl bg-mist flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12C12 7 7 4 2 6c5 0 8 3 10 6zM12 12c0-5 5-8 10-6-5 0-8 3-10 6z"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-lg mb-2">Ethical Welfare</h3>
+        <p class="text-bark/55 text-sm leading-relaxed">Daily hands-on care and low-stress handling techniques that prioritize the physical and emotional well-being of every animal.</p>
+      </div>
+
+      <div class="card-lift bg-white rounded-2xl p-7 border border-leaf/10">
+        <div class="icon-wrap w-12 h-12 rounded-xl bg-mist flex items-center justify-center mb-5">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-lg mb-2">Traditional Support</h3>
+        <p class="text-bark/55 text-sm leading-relaxed">Advisory services for local farmers looking to implement regenerative livestock practices and sustainable herd management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">From Our Pastures</span>
+      <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 mb-5 leading-tight">Quality Livestock</h2>
+      <p class="text-bark/55 text-base leading-relaxed">Every animal raised on our farm is grass-fed, pasture-raised, and handled with the utmost care from birth to maturity.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+      <div class="card-lift rounded-3xl overflow-hidden border border-leaf/10 bg-cream">
+        <div class="aspect-[3/2] overflow-hidden">
+          <img src="images/cows.jpg" alt="Pasture Raised Cattle" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-display font-600 text-leaf bg-mist px-3 py-1 rounded-full">Grass-Fed</span>
+          <h3 class="font-display font-700 text-bark text-xl mt-3 mb-2">Prime Cattle</h3>
+          <p class="text-bark/55 text-sm leading-relaxed">Healthy, robust cattle raised on natural veld. Our breeds are selected for their adaptability and superior quality.</p>
+        </div>
+      </div>
+
+      <div class="card-lift rounded-3xl overflow-hidden border border-leaf/10 bg-cream">
+        <div class="aspect-[3/2] overflow-hidden">
+          <img src="images/sheep.jpg" alt="Healthy Sheep" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-display font-600 text-leaf bg-mist px-3 py-1 rounded-full">Free-Range</span>
+          <h3 class="font-display font-700 text-bark text-xl mt-3 mb-2">Sheep & Goats</h3>
+          <p class="text-bark/55 text-sm leading-relaxed">Hardy small stock raised in open-range environments, ensuring lean, high-quality output and healthy breeding stock.</p>
+        </div>
+      </div>
+
+      <div class="card-lift rounded-3xl overflow-hidden border border-leaf/10 bg-cream">
+        <div class="aspect-[3/2] overflow-hidden">
+          <img src="images/dairy.jpg" alt="Dairy Livestock" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-display font-600 text-leaf bg-mist px-3 py-1 rounded-full">Heritage Breed</span>
+          <h3 class="font-display font-700 text-bark text-xl mt-3 mb-2">Dairy Livestock</h3>
+          <p class="text-bark/55 text-sm leading-relaxed">Premium dairy breeds raised on chemical-free pastures, producing the foundation for pure, wholesome dairy products.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-28 bg-leaf-dark text-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal">
+        <span class="section-tag text-leaf-light font-display font-600 text-sm uppercase tracking-widest">Why Omkulu</span>
+        <h2 class="font-display font-800 text-4xl lg:text-5xl text-white mt-4 mb-6 leading-tight">
+          The Trusted Choice<br/>for Quality Livestock
+        </h2>
+        <p class="text-white/60 text-base leading-relaxed">
+          We don't rely on shortcuts. Our livestock is raised with a commitment to natural growth cycles and ecological balance. That’s why farmers across the region choose Omkulu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 reveal">
+        <div class="eco-badge rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-leaf/40 flex items-center justify-center mb-4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74C69D" stroke-width="2.2"><path d="M12 22V12M12 12C12 7 7 4 2 6c5 0 8 3 10 6zM12 12c0-5 5-8 10-6-5 0-8 3-10 6z"/></svg>
+          </div>
+          <h4 class="font-display font-700 text-white text-base mb-2">Nature First</h4>
+          <p class="text-white/50 text-sm leading-relaxed">We work with the seasons and the land, not against them. Our farming is inherently sustainable.</p>
+        </div>
+
+        <div class="eco-badge rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-leaf/40 flex items-center justify-center mb-4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74C69D" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <h4 class="font-display font-700 text-white text-base mb-2">Hands-on Experience</h4>
+          <p class="text-white/50 text-sm leading-relaxed">Our stockmen are in the fields daily, ensuring every animal is monitored through direct observation.</p>
+        </div>
+
+        <div class="eco-badge rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-leaf/40 flex items-center justify-center mb-4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74C69D" stroke-width="2.2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+          </div>
+          <h4 class="font-display font-700 text-white text-base mb-2">Ethical Standards</h4>
+          <p class="text-white/50 text-sm leading-relaxed">No hormones or unnecessary antibiotics. We prioritize natural immunity and healthy living conditions.</p>
+        </div>
+
+        <div class="eco-badge rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-leaf/40 flex items-center justify-center mb-4">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#74C69D" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h4 class="font-display font-700 text-white text-base mb-2">Local Resilience</h4>
+          <p class="text-white/50 text-sm leading-relaxed">Our livestock is bred to thrive in local conditions, meaning they are strong, hardy, and reliable.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sustainability" class="py-28 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">Our Planet</span>
+      <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 mb-5 leading-tight">Preserving Our Grazing Lands</h2>
+      <p class="text-bark/55 text-base leading-relaxed">Farming is our livelihood, but the land is our legacy. Our stewardship programs ensure healthy pastures for generations to come.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 reveal">
+      <div class="bg-white rounded-3xl p-8 border border-leaf/10">
+        <div class="w-14 h-14 rounded-2xl bg-mist flex items-center justify-center mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-xl mb-3">Natural Waterways</h3>
+        <p class="text-bark/55 text-sm leading-relaxed mb-5">By protecting natural riverbeds and using gravity-fed water systems, we ensure our livestock have clean water while preserving local ecosystems.</p>
+        <div class="flex items-center gap-2 text-leaf text-sm font-600">
+          <div class="w-8 h-1.5 rounded bg-leaf-light"></div>
+          Restored Water Sources
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 border border-leaf/10">
+        <div class="w-14 h-14 rounded-2xl bg-mist flex items-center justify-center mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-xl mb-3">Soil Regeneration</h3>
+        <p class="text-bark/55 text-sm leading-relaxed mb-5">We use holistic grazing—where animals naturally fertilize the earth—to turn dry land into lush, carbon-sequestering pastures.</p>
+        <div class="flex items-center gap-2 text-leaf text-sm font-600">
+          <div class="w-8 h-1.5 rounded bg-leaf-light"></div>
+          Natural Fertilization
+        </div>
+      </div>
+
+      <div class="bg-white rounded-3xl p-8 border border-leaf/10">
+        <div class="w-14 h-14 rounded-2xl bg-mist flex items-center justify-center mb-5">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"><path d="M12 22V12M12 12C12 7 7 4 2 6c5 0 8 3 10 6zM12 12c0-5 5-8 10-6-5 0-8 3-10 6z"/></svg>
+        </div>
+        <h3 class="font-display font-700 text-bark text-xl mb-3">Pure Environment</h3>
+        <p class="text-bark/55 text-sm leading-relaxed mb-5">Zero synthetic chemicals on our fields. We maintain a diverse ecosystem where birds and beneficial insects coexist with our cattle.</p>
+        <div class="flex items-center gap-2 text-leaf text-sm font-600">
+          <div class="w-8 h-1.5 rounded bg-leaf-light"></div>
+          Chemical-Free Land
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">Client Stories</span>
+      <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 mb-5 leading-tight">Stories from the Field</h2>
+      <p class="text-bark/55 text-base leading-relaxed">Real feedback from local farmers and ranchers who have grown their herds with Omkulu.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-7 reveal">
+      <div class="testi-card bg-cream rounded-[1.25rem] p-7">
+        <div class="flex items-center gap-1 mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-bark/65 text-sm leading-relaxed mb-6 italic">"Buying my breeding stock from Omkulu was the best decision. Their cattle are incredibly hardy and adapted quickly to our conditions. You can see they’ve been raised with care."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-leaf flex items-center justify-center font-display font-700 text-white text-sm">TM</div>
+          <div>
+            <div class="font-display font-600 text-bark text-sm">Thabo Molefe</div>
+            <div class="text-bark/45 text-xs">Limpopo Cattle Ranch, SA</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-cream rounded-[1.25rem] p-7">
+        <div class="flex items-center gap-1 mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-bark/65 text-sm leading-relaxed mb-6 italic">"Working with their stockmen on rotational grazing changed my land. In two years, we've gone from barren dust to green pasture. No technology needed, just natural wisdom."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-earth flex items-center justify-center font-display font-700 text-white text-sm">AN</div>
+          <div>
+            <div class="font-display font-600 text-bark text-sm">Amara Ndiaye</div>
+            <div class="text-bark/45 text-xs">Community Herd, Senegal</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card bg-cream rounded-[1.25rem] p-7">
+        <div class="flex items-center gap-1 mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#52B788"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="#C8A97A"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <p class="text-bark/65 text-sm leading-relaxed mb-6 italic">"Omkulu doesn't just sell animals; they share knowledge. Their advice on natural health management has cut our veterinary costs significantly."</p>
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-leaf-dark flex items-center justify-center font-display font-700 text-white text-sm">SV</div>
+          <div>
+            <div class="font-display font-600 text-bark text-sm">Sarah van Wyk</div>
+            <div class="text-bark/45 text-xs">Western Cape Livestock, SA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="blog" class="py-28 bg-cream">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal">
+      <div>
+        <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">Insights</span>
+        <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 leading-tight">Notes From the Pasture</h2>
+      </div>
+      <a href="#blog" class="text-leaf font-display font-600 text-sm flex items-center gap-2 hover:text-leaf-dark transition-colors">
+        View All Articles
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 reveal">
+      <div class="card-lift bg-white rounded-3xl overflow-hidden border border-leaf/10">
+        <div class="aspect-[3/2] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=700&q=80" alt="Livestock Husbandry" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-display font-600 text-earth bg-earth/10 px-3 py-1 rounded-full">Husbandry</span>
+          <h3 class="font-display font-700 text-bark text-lg mt-3 mb-2 leading-snug">The Art of Cattle Grazing: Balancing Veld Health and Herd Vitality</h3>
+          <p class="text-bark/50 text-sm leading-relaxed mb-4">Understanding the natural movement of animals to ensure that every hectare of land remains productive...</p>
+          <div class="text-xs text-bark/40">March 18, 2026 · 6 min read</div>
+        </div>
+      </div>
+
+      <div class="card-lift bg-white rounded-3xl overflow-hidden border border-leaf/10">
+        <div class="aspect-[3/2] overflow-hidden">
+          <img src="images/blog2.jpg" alt="Native Grazing" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-display font-600 text-leaf bg-mist px-3 py-1 rounded-full">Sustainability</span>
+          <h3 class="font-display font-700 text-bark text-lg mt-3 mb-2 leading-snug">Why Heritage Breeds are the Future of Resilient Livestock Farming</h3>
+          <p class="text-bark/50 text-sm leading-relaxed mb-4">Native breeds offer a natural resistance to local pests and diseases that imported stock simply cannot match...</p>
+          <div class="text-xs text-bark/40">February 28, 2026 · 5 min read</div>
+        </div>
+      </div>
+
+      <div class="card-lift bg-white rounded-3xl overflow-hidden border border-leaf/10">
+        <div class="aspect-[3/2] overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=700&q=80" alt="Sheep and Soil" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"/>
+        </div>
+        <div class="p-6">
+          <span class="text-xs font-display font-600 text-earth bg-earth/10 px-3 py-1 rounded-full">Land Care</span>
+          <h3 class="font-display font-700 text-bark text-lg mt-3 mb-2 leading-snug">Restoring Degraded Land Through Managed Livestock Movement</h3>
+          <p class="text-bark/50 text-sm leading-relaxed mb-4">How sheep and goat grazing can be used as a primary tool to combat desertification and improve soil biology...</p>
+          <div class="text-xs text-bark/40">January 15, 2026 · 8 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================ -->
+<!-- CONTACT SECTION -->
+<!-- ============================================================ -->
+<section id="contact" class="py-28 bg-white">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10">
+    <div class="grid lg:grid-cols-2 gap-16 items-start">
+      <!-- Info -->
+      <div class="reveal">
+        <span class="section-tag text-leaf font-display font-600 text-sm uppercase tracking-widest">Get in Touch</span>
+        <h2 class="font-display font-800 text-4xl lg:text-5xl text-bark mt-4 mb-6 leading-tight">
+          Let's Grow<br/><span class="text-leaf">Together</span>
+        </h2>
+        <p class="text-bark/55 text-base leading-relaxed mb-10">
+          Whether you're a smallholder farmer or a large agribusiness, we'd love to understand your challenges and explore how Omkulu's solutions can help you thrive.
+        </p>
+
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-mist flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-600 text-bark text-sm">Head Office</div>
+              <div class="text-bark/55 text-sm">14 Green Valley Road, Johannesburg, South Africa</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-mist flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.68A2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.13 6.13l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-600 text-bark text-sm">Phone</div>
+              <div class="text-bark/55 text-sm">+27 11 234 5678</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4">
+            <div class="w-11 h-11 rounded-xl bg-mist flex items-center justify-center flex-shrink-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg>
+            </div>
+            <div>
+              <div class="font-display font-600 text-bark text-sm">Email</div>
+              <div class="text-bark/55 text-sm">hello@omkulu.co.za</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal bg-cream rounded-3xl p-8 border border-leaf/10">
+        <h3 class="font-display font-700 text-bark text-xl mb-6">Send Us a Message</h3>
+        <div class="flex flex-col gap-5">
+          <div>
+            <label class="block text-bark/60 text-sm font-500 mb-1.5">Full Name</label>
+            <input type="text" placeholder="e.g. Sipho Dlamini" class="field w-full bg-white border border-bark/15 rounded-xl px-4 py-3 text-bark text-sm transition-all duration-200"/>
+          </div>
+          <div>
+            <label class="block text-bark/60 text-sm font-500 mb-1.5">Email Address</label>
+            <input type="email" placeholder="you@example.com" class="field w-full bg-white border border-bark/15 rounded-xl px-4 py-3 text-bark text-sm transition-all duration-200"/>
+          </div>
+          <div>
+            <label class="block text-bark/60 text-sm font-500 mb-1.5">Message</label>
+            <textarea rows="4" placeholder="Tell us about your farm and what you're looking to achieve..." class="field w-full bg-white border border-bark/15 rounded-xl px-4 py-3 text-bark text-sm transition-all duration-200 resize-none"></textarea>
+          </div>
+          <button type="button" onclick="handleSubmit(this)" class="w-full bg-leaf text-white font-display font-700 py-3.5 rounded-xl hover:bg-leaf-dark transition-all duration-200 text-sm shadow-lg shadow-leaf/20">
+            Send Message →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer class="bg-bark text-white/60">
+  <div class="max-w-7xl mx-auto px-6 lg:px-10 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+      <!-- Brand -->
+      <div class="lg:col-span-1">
+<div class="flex items-center gap-2.5 mb-4">
+  <img src="images/logo.png" alt="Omkulu Logo" class="w-24 h-24 rounded-xl">
+</div>        
+<p class="text-sm leading-relaxed mb-6">Agriculture for a sustainable future — feeding communities across S. Africa and beyond.</p>
+        <!-- Social icons -->
+        <div class="flex gap-3">
+          <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-leaf transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.56v14.91A4.53 4.53 0 0119.47 24H4.53A4.53 4.53 0 010 19.47V4.53A4.53 4.53 0 014.53 0h14.94A4.53 4.53 0 0124 4.53v.03zM9.01 9.01H6.37v9h2.64v-9zm-1.32-4.2a1.53 1.53 0 100 3.06 1.53 1.53 0 000-3.06zm9.32 4.2h-2.64v1.38c0-.01-.83-1.38-2.56-1.38-2.19 0-3.88 1.76-3.88 4.5s1.76 4.5 3.95 4.5c1.68 0 2.49-1.16 2.49-1.16v.96h2.64V9.01z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-leaf transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 01-1.93.07 4.28 4.28 0 004 2.98 8.521 8.521 0 01-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/></svg>
+          </a>
+          <a href="#" class="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center hover:bg-leaf transition-colors">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-display font-700 text-white text-sm mb-4">Quick Links</h4>
+        <ul class="flex flex-col gap-2.5 text-sm">
+          <li><a href="#home"         class="hover:text-leaf-light transition-colors">Home</a></li>
+          <li><a href="#about"        class="hover:text-leaf-light transition-colors">About Us</a></li>
+          <li><a href="#services"     class="hover:text-leaf-light transition-colors">Services</a></li>
+          <li><a href="#products"     class="hover:text-leaf-light transition-colors">Products</a></li>
+          <li><a href="#blog"         class="hover:text-leaf-light transition-colors">Insights</a></li>
+        </ul>
+      </div>
+
+      <!-- Services -->
+      <div>
+        <h4 class="font-display font-700 text-white text-sm mb-4">Services</h4>
+        <ul class="flex flex-col gap-2.5 text-sm">
+          <li><a href="#services" class="hover:text-leaf-light transition-colors">Pasture Grazing</a></li>
+          <li><a href="#services" class="hover:text-leaf-light transition-colors">Heritage Breeding</a></li>
+          <li><a href="#services" class="hover:text-leaf-light transition-colors">Ethical Welfare</a></li>
+          <li><a href="#services" class="hover:text-leaf-light transition-colors">Traditional Support</a></li>
+          <li><a href="#sustainability" class="hover:text-leaf-light transition-colors">Sustainability</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <h4 class="font-display font-700 text-white text-sm mb-4">Contact</h4>
+        <ul class="flex flex-col gap-2.5 text-sm">
+          <li>14 Green Valley Road<br/>Johannesburg, SA</li>
+          <li>+27 11 234 5678</li>
+          <li><a href="mailto:hello@omkulu.co.za" class="hover:text-leaf-light transition-colors">hello@omkulu.co.za</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <p>© 2026 OMKULU (Pty) Ltd. All rights reserved.</p>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-leaf-light transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-leaf-light transition-colors">Terms of Use</a>
+        <a href="#" class="hover:text-leaf-light transition-colors">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- JAVASCRIPT -->
+<!-- ============================================================ -->
+<script>
+  // ---- Sticky navbar on scroll ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ---- Mobile menu toggle ----
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const hamOpen    = document.getElementById('ham-open');
+  const hamClose   = document.getElementById('ham-close');
+  let menuOpen = false;
+
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    hamOpen.classList.toggle('hidden', menuOpen);
+    hamClose.classList.toggle('hidden', !menuOpen);
+  });
+
+  function closeMenu() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hamOpen.classList.remove('hidden');
+    hamClose.classList.add('hidden');
+  }
+
+  // ---- Scroll reveal ----
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ---- Contact form feedback ----
+  function handleSubmit(btn) {
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ Message Sent!';
+      btn.classList.replace('bg-leaf', 'bg-leaf-dark');
+    }, 1200);
+  }
+</script>
+</body>
+</html>
